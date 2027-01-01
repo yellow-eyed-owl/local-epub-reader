@@ -1,0 +1,18 @@
+# 树莓派 Ubuntu 开机自启配置（systemd 服务单元）
+# 使用 install-pi.sh 自动替换路径与用户名并启用。
+
+[Unit]
+Description=Local EPUB 3 Bookshelf Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__BOOKS_DIR__
+ExecStart=__PYTHON__ __BOOKS_DIR__/reader/server.py --host 0.0.0.0 --port 8765 --no-open
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
